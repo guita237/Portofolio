@@ -33,6 +33,7 @@ const translations = {
     'section.now': '// now',
     'section.experience': '// experience',
     'section.projects': '// projects',
+    'section.building': '// currently building',
     'section.moreProjects': '// more projects',
     'section.stack': '// stack',
     'section.education': '// education',
@@ -65,6 +66,13 @@ const translations = {
     'project.code': 'Code',
     'project.wip': 'in progress',
     'project.noShot': 'Screenshot coming soon',
+
+    'utg.title': 'United to Grow',
+    'utg.description': 'Mobile and web app for running a savings association (tontine): members and roles, contribution cycles, loans, sanctions, votes and meetings. My largest project so far, built for a real association and designed to serve other groups later.',
+    'utg.point1': 'Lead developer: architecture, backend and app structure, release management.',
+    'utg.point2': 'Role-based dashboards (president, secretary, treasurer, censor …) with one shared base for all members.',
+    'utg.point3': 'Contribution cycles, loans with penalties, sanctions, votes, calendar and notifications.',
+    'utg.point4': 'Team workflow on GitHub: develop branch with full CI, release branch for published versions.',
 
     'minihrwork.title': 'MiniHRWork',
     'minihrwork.description': 'Time tracking web app: work sessions, breaks, target vs. actual hours and monthly overtime reports. Built to replace my own manual hour calculations.',
@@ -133,6 +141,7 @@ const translations = {
     'section.now': '// aktuell',
     'section.experience': '// erfahrung',
     'section.projects': '// projekte',
+    'section.building': '// aktuell in arbeit',
     'section.moreProjects': '// weitere projekte',
     'section.stack': '// stack',
     'section.education': '// ausbildung',
@@ -165,6 +174,13 @@ const translations = {
     'project.code': 'Code',
     'project.wip': 'in Arbeit',
     'project.noShot': 'Screenshot folgt',
+
+    'utg.title': 'United to Grow',
+    'utg.description': 'Mobile- und Web-App zur Verwaltung einer Spargemeinschaft (Tontine): Mitglieder und Rollen, Beitragszyklen, Darlehen, Sanktionen, Abstimmungen und Treffen. Mein bisher größtes Projekt – für einen echten Verein gebaut und darauf ausgelegt, später auch anderen Gruppen zu dienen.',
+    'utg.point1': 'Lead Developer: Architektur, Backend und App-Struktur, Release-Management.',
+    'utg.point2': 'Rollenbasierte Dashboards (Präsident, Sekretär, Schatzmeister, Zensor …) mit gemeinsamer Basis für alle Mitglieder.',
+    'utg.point3': 'Beitragszyklen, Darlehen mit Strafgebühren, Sanktionen, Abstimmungen, Kalender und Benachrichtigungen.',
+    'utg.point4': 'Team-Workflow auf GitHub: develop-Branch mit voller CI, release-Branch für veröffentlichte Versionen.',
 
     'minihrwork.title': 'MiniHRWork',
     'minihrwork.description': 'Web-App zur Zeiterfassung: Arbeitszeiten, Pausen, Soll/Ist-Vergleich und monatliche Überstundenberichte. Entstanden, um meine manuelle Stundenberechnung abzulösen.',

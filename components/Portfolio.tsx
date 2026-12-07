@@ -23,7 +23,7 @@ const featuredProjects: Project[] = [
   {
     key: 'minihrwork',
     tech: ['React', 'TypeScript', 'Express', 'MikroORM', 'PostgreSQL', 'Firebase Auth'],
-    wip: true,
+    link: 'https://hrwork.guita.dev',
   },
   {
     key: 'fixkosten',
@@ -43,9 +43,6 @@ const featuredProjects: Project[] = [
     link: 'https://nhie.guita.dev',
     repo: 'https://github.com/guita237/NHIE-SocketIO',
   },
-];
-
-const moreProjects: Project[] = [
   {
     key: 'events',
     tech: ['TypeScript', 'Express', 'PostgreSQL', 'React'],
@@ -58,6 +55,16 @@ const moreProjects: Project[] = [
     link: 'https://quizz.guita.dev',
     repo: 'https://github.com/guita237/Quizz-Challenge',
   },
+];
+
+// Current main project, shown above the grid (private repo, no screenshot yet)
+const currentProject: Project = {
+  key: 'utg',
+  tech: ['React Native', 'React Native Web', 'TypeScript', 'Node.js / Express', 'Resend', 'Docker', 'Nginx', 'Hetzner'],
+  wip: true,
+};
+
+const moreProjects: Project[] = [
   {
     key: 'we3ve',
     tech: ['Flutter', 'Maestro', 'Express', 'MySQL'],
@@ -101,7 +108,7 @@ function ProjectShot({ project, shot, title, placeholder }: {
         alt={title}
         fill
         sizes="(min-width: 1024px) 520px, 100vw"
-        className="object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
       />
     );
   } else {
@@ -120,7 +127,7 @@ function ProjectShot({ project, shot, title, placeholder }: {
         <span className="h-2 w-2 rounded-full bg-ink-line2" />
         <span className="ml-2 truncate font-mono text-[11px] text-ink-faint">{address}</span>
       </div>
-      <div className="relative aspect-[16/10] overflow-hidden">{content}</div>
+      <div className="relative aspect-[16/9] overflow-hidden">{content}</div>
     </div>
   );
 }
@@ -334,7 +341,30 @@ export default function Portfolio({ shots }: { shots: Record<string, string> }) 
           {/* Projects */}
           <section id="projects" className="scroll-mt-24 pt-28">
             <p className="reveal font-mono text-xs text-ink-faint">{t('section.projects')}</p>
-            <div className="reveal-group mt-8 grid gap-5 md:grid-cols-2">
+
+            {/* Current main project */}
+            <article className="reveal mt-8 rounded-xl border border-accent/40 bg-ink-card p-6 sm:p-8">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <p className="font-mono text-xs text-accent">{t('section.building')}</p>
+                <span className="flex items-center gap-2 font-mono text-xs text-ink-muted">
+                  <span className="pulse-dot h-2 w-2 rounded-full bg-accent" aria-hidden="true" />
+                  {t('project.wip')}
+                </span>
+              </div>
+              <h3 className="mt-3 text-2xl font-semibold">{t(`${currentProject.key}.title`)}</h3>
+              <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted">{t(`${currentProject.key}.description`)}</p>
+              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+                {[1, 2, 3, 4].map((n) => (
+                  <li key={n} className="flex gap-3 text-[15px] leading-relaxed text-ink-muted">
+                    <span className="mt-[11px] h-px w-3 shrink-0 bg-ink-line2" aria-hidden="true" />
+                    {t(`${currentProject.key}.point${n}`)}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-5 font-mono text-xs leading-relaxed text-accent">{currentProject.tech.join(' · ').toLowerCase()}</p>
+            </article>
+
+            <div className="reveal-group mt-5 grid gap-5 md:grid-cols-2">
               {featuredProjects.map((project) => (
                 <article
                   key={project.key}

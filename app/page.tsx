@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import Portfolio from '@/components/Portfolio';
 
-const projectKeys = ['minihrwork', 'fixkosten', 'thesis', 'nhie'];
+const projectKeys = ['minihrwork', 'fixkosten', 'thesis', 'nhie', 'events', 'quiz'];
 const extensions = ['png', 'jpg', 'jpeg', 'webp'];
 
 // Looks for screenshots in public/projects/<key>.<ext> at build time.
