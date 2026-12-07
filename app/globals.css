@@ -2,26 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --foreground-rgb: 0, 0, 0;
-  --background-start-rgb: 255, 255, 255;
-  --background-end-rgb: 255, 255, 255;
-}
-
-.dark {
-  --foreground-rgb: 255, 255, 255;
-  --background-start-rgb: 10, 10, 10;
-  --background-end-rgb: 20, 20, 20;
+html {
+  scroll-behavior: smooth;
+  background: #111315;
+  color-scheme: dark;
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  background: #111315;
+  color: #E6E6E3;
 }
 
 @layer utilities {
@@ -30,38 +19,16 @@ body {
   }
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+/* Dot grid in the hero, lit by a spotlight that follows the mouse */
+.dot-grid {
+  background-image: radial-gradient(rgba(230, 230, 227, 0.14) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(380px circle at var(--mx, 70%) var(--my, 35%), #000 0%, transparent 75%);
+  mask-image: radial-gradient(380px circle at var(--mx, 70%) var(--my, 35%), #000 0%, transparent 75%);
 }
 
-.code-block {
-  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-  border: 1px solid #333;
-  border-radius: 12px;
-  padding: 20px;
-  font-family: 'Courier New', monospace;
-}
-
-.hover-lift {
-  transition: all 0.3s ease;
-}
-
-.hover-lift:hover {
-  transform: translateY(-5px);
-}
-
-/* Responsive improvements */
-@media (max-width: 640px) {
-  .code-block {
-    padding: 16px;
-    font-size: 0.75rem;
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-}
-
-/* Smooth scrolling */
-html {
-  scroll-behavior: smooth;
 }

@@ -9,6 +9,24 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      colors: {
+        ink: {
+          bg: '#111315',
+          card: '#15181A',
+          raised: '#1A1D20',
+          line: '#24272B',
+          line2: '#2C3034',
+          text: '#E6E6E3',
+          soft: '#C9CBCD',
+          muted: '#A3A6AA',
+          faint: '#878B90',
+        },
+        accent: '#7FB8A4',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
+      },
       backgroundImage: {
         "gradient-radial": "radial-gradient(var(--tw-gradient-stops))",
         "gradient-conic": "conic-gradient(from 180deg at 50% 50%, var(--tw-gradient-stops))",
@@ -37,4 +55,4 @@ const config: Config = {
   plugins: [],
   darkMode: 'class',
 };
-export default config;
+export default config;
