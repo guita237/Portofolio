@@ -32,6 +32,15 @@ body {
   animation: pulse-dot 2s ease-in-out infinite;
 }
 
+/* Slowly rotating contribution cycle in the United to Grow illustration */
+.utg-ring {
+  animation: utg-spin 40s linear infinite;
+}
+
+@keyframes utg-spin {
+  to { transform: rotate(360deg); }
+}
+
 @keyframes pulse-dot {
   0%, 100% { opacity: 1; }
   50% { opacity: 0.35; }
@@ -41,7 +50,8 @@ body {
   html {
     scroll-behavior: auto;
   }
-  .pulse-dot {
+  .pulse-dot,
+  .utg-ring {
     animation: none;
   }
 }

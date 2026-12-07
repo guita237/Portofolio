@@ -65,7 +65,6 @@ const translations = {
     'project.live': 'Live',
     'project.code': 'Code',
     'project.wip': 'in progress',
-    'project.noShot': 'Screenshot coming soon',
 
     'utg.title': 'United to Grow',
     'utg.description': 'Mobile and web app for running a savings association (tontine): members and roles, contribution cycles, loans, sanctions, votes and meetings. My largest project so far, built for a real association and designed to serve other groups later.',
@@ -173,7 +172,6 @@ const translations = {
     'project.live': 'Live',
     'project.code': 'Code',
     'project.wip': 'in Arbeit',
-    'project.noShot': 'Screenshot folgt',
 
     'utg.title': 'United to Grow',
     'utg.description': 'Mobile- und Web-App zur Verwaltung einer Spargemeinschaft (Tontine): Mitglieder und Rollen, Beitragszyklen, Darlehen, Sanktionen, Abstimmungen und Treffen. Mein bisher größtes Projekt – für einen echten Verein gebaut und darauf ausgelegt, später auch anderen Gruppen zu dienen.',

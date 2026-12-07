@@ -1,10 +1,10 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useLanguage } from '@/contexts/LanguageContext';
+import ProjectArt from '@/components/ProjectArt';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -18,7 +18,7 @@ type Project = {
   wip?: boolean;
 };
 
-// Screenshots: drop a file named <key>.png / .jpg / .webp into public/projects/
+// Each project gets an abstract illustration from ProjectArt (no real app data)
 const featuredProjects: Project[] = [
   {
     key: 'minihrwork',
@@ -57,7 +57,7 @@ const featuredProjects: Project[] = [
   },
 ];
 
-// Current main project, shown above the grid (private repo, no screenshot yet)
+// Current main project, shown above the grid (private repo)
 const currentProject: Project = {
   key: 'utg',
   tech: ['React Native', 'React Native Web', 'TypeScript', 'Node.js / Express', 'Resend', 'Docker', 'Nginx', 'Hetzner'],
@@ -85,54 +85,17 @@ const educations = ['edu1', 'edu2'];
 const spokenLanguages = ['french', 'german', 'english', 'ukrainian'];
 const navItems = ['experience', 'projects', 'stack', 'education', 'contact'];
 
-function hostOf(url: string) {
-  return url.replace('https://', '').replace('http://', '');
-}
-
-function ProjectShot({ project, shot, title, placeholder }: {
-  project: Project;
-  shot?: string;
-  title: string;
-  placeholder: string;
-}) {
-  let address = project.key + '.local';
-  if (project.link) {
-    address = hostOf(project.link);
-  }
-
-  let content;
-  if (shot) {
-    content = (
-      <Image
-        src={shot}
-        alt={title}
-        fill
-        sizes="(min-width: 1024px) 520px, 100vw"
-        className="object-cover object-left-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
-      />
-    );
-  } else {
-    content = (
-      <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-ink-raised">
-        <span className="text-lg font-semibold text-ink-soft">{title}</span>
-        <span className="font-mono text-xs text-ink-faint">{placeholder}</span>
-      </div>
-    );
-  }
-
+function ProjectVisual({ projectKey }: { projectKey: string }) {
   return (
-    <div className="overflow-hidden rounded-lg border border-ink-line bg-ink-bg">
-      <div className="flex items-center gap-2 border-b border-ink-line px-3 py-2">
-        <span className="h-2 w-2 rounded-full bg-ink-line2" />
-        <span className="h-2 w-2 rounded-full bg-ink-line2" />
-        <span className="ml-2 truncate font-mono text-[11px] text-ink-faint">{address}</span>
+    <div className="relative aspect-[16/9] overflow-hidden rounded-lg border border-ink-line">
+      <div className="h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.04]">
+        <ProjectArt projectKey={projectKey} />
       </div>
-      <div className="relative aspect-[16/9] overflow-hidden">{content}</div>
     </div>
   );
 }
 
-export default function Portfolio({ shots }: { shots: Record<string, string> }) {
+export default function Portfolio() {
   const { language, setLanguage, t } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -343,7 +306,8 @@ export default function Portfolio({ shots }: { shots: Record<string, string> }) 
             <p className="reveal font-mono text-xs text-ink-faint">{t('section.projects')}</p>
 
             {/* Current main project */}
-            <article className="reveal mt-8 rounded-xl border border-accent/40 bg-ink-card p-6 sm:p-8">
+            <article className="reveal group mt-8 grid gap-8 rounded-xl border border-accent/40 bg-ink-card p-6 sm:p-8 lg:grid-cols-[1fr_360px] lg:items-center">
+              <div>
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <p className="font-mono text-xs text-accent">{t('section.building')}</p>
                 <span className="flex items-center gap-2 font-mono text-xs text-ink-muted">
@@ -353,7 +317,7 @@ export default function Portfolio({ shots }: { shots: Record<string, string> }) 
               </div>
               <h3 className="mt-3 text-2xl font-semibold">{t(`${currentProject.key}.title`)}</h3>
               <p className="mt-3 max-w-3xl text-[15px] leading-relaxed text-ink-muted">{t(`${currentProject.key}.description`)}</p>
-              <ul className="mt-4 grid gap-2 sm:grid-cols-2">
+              <ul className="mt-4 flex flex-col gap-2">
                 {[1, 2, 3, 4].map((n) => (
                   <li key={n} className="flex gap-3 text-[15px] leading-relaxed text-ink-muted">
                     <span className="mt-[11px] h-px w-3 shrink-0 bg-ink-line2" aria-hidden="true" />
@@ -362,6 +326,8 @@ export default function Portfolio({ shots }: { shots: Record<string, string> }) 
                 ))}
               </ul>
               <p className="mt-5 font-mono text-xs leading-relaxed text-accent">{currentProject.tech.join(' · ').toLowerCase()}</p>
+              </div>
+              <ProjectVisual projectKey={currentProject.key} />
             </article>
 
             <div className="reveal-group mt-5 grid gap-5 md:grid-cols-2">
@@ -370,12 +336,7 @@ export default function Portfolio({ shots }: { shots: Record<string, string> }) 
                   key={project.key}
                   className="reveal-item group flex flex-col gap-5 rounded-xl border border-ink-line bg-ink-card p-5 transition-colors duration-300 hover:border-ink-line2 sm:p-6"
                 >
-                  <ProjectShot
-                    project={project}
-                    shot={shots[project.key]}
-                    title={t(`${project.key}.title`)}
-                    placeholder={t('project.noShot')}
-                  />
+                  <ProjectVisual projectKey={project.key} />
                   <div className="flex items-baseline justify-between gap-3">
                     <h3 className="text-lg font-semibold">{t(`${project.key}.title`)}</h3>
                     {project.wip && <span className="font-mono text-xs text-ink-faint">{t('project.wip')}</span>}
