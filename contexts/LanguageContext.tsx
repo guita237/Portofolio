@@ -67,7 +67,7 @@ const translations = {
     'project.wip': 'in progress',
 
     'utg.title': 'United to Grow',
-    'utg.description': 'Mobile and web app for running a savings association (tontine): members and roles, contribution cycles, loans, sanctions, votes and meetings. My largest project so far, built for a real association and designed to serve other groups later.',
+    'utg.description': 'Mobile and web app for running a association : members and roles, contribution cycles, loans, sanctions, votes and meetings. My largest project so far, built for a real association and designed to serve other groups later.',
     'utg.point1': 'Lead developer: architecture, backend and app structure, release management.',
     'utg.point2': 'Role-based dashboards (president, secretary, treasurer, censor …) with one shared base for all members.',
     'utg.point3': 'Contribution cycles, loans with penalties, sanctions, votes, calendar and notifications.',
@@ -174,7 +174,7 @@ const translations = {
     'project.wip': 'in Arbeit',
 
     'utg.title': 'United to Grow',
-    'utg.description': 'Mobile- und Web-App zur Verwaltung einer Spargemeinschaft (Tontine): Mitglieder und Rollen, Beitragszyklen, Darlehen, Sanktionen, Abstimmungen und Treffen. Mein bisher größtes Projekt – für einen echten Verein gebaut und darauf ausgelegt, später auch anderen Gruppen zu dienen.',
+    'utg.description': 'Mobile- und Web-App zur Verwaltung einer Gemeinschaft : Mitglieder und Rollen, Beitragszyklen, Darlehen, Sanktionen, Abstimmungen und Treffen. Mein bisher größtes Projekt – für einen echten Verein gebaut und darauf ausgelegt, später auch anderen Gruppen zu dienen.',
     'utg.point1': 'Lead Developer: Architektur, Backend und App-Struktur, Release-Management.',
     'utg.point2': 'Rollenbasierte Dashboards (Präsident, Sekretär, Schatzmeister, Zensor …) mit gemeinsamer Basis für alle Mitglieder.',
     'utg.point3': 'Beitragszyklen, Darlehen mit Strafgebühren, Sanktionen, Abstimmungen, Kalender und Benachrichtigungen.',
