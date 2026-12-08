@@ -273,6 +273,56 @@ function UtgArt() {
   );
 }
 
+// C++ demos: one browser window, four panels (3D cube, gesture, histogram, route)
+function CppDemosArt() {
+  const bars = [18, 30, 52, 74, 96, 82, 60, 44, 28, 16];
+  return (
+    <Frame id="cppdemos">
+      <rect x="96" y="34" width="448" height="292" rx="14" fill={C.panel} stroke={C.line} />
+      <circle cx="118" cy="54" r="5" fill={C.dim} />
+      <circle cx="136" cy="54" r="5" fill={C.dim} />
+      <circle cx="154" cy="54" r="5" fill={C.dim} />
+      <rect x="186" y="47" width="200" height="14" rx="7" fill={C.bg} stroke={C.line} />
+      <text x="470" y="59" fontSize="12" fontFamily="monospace" fill={C.accent}>.wasm</text>
+
+      <rect x="116" y="76" width="198" height="114" rx="8" fill={C.bg} stroke={C.line} />
+      <g fill="none" stroke={C.soft} strokeWidth="2" strokeLinejoin="round">
+        <path d="M190 108 L230 96 L262 110 L222 122 Z" />
+        <path d="M190 108 L190 152 L222 166 L222 122" />
+        <path d="M222 166 L262 154 L262 110" />
+      </g>
+      <path d="M222 122 L262 110 L262 154 L222 166 Z" fill={C.accent} opacity="0.35" />
+
+      <rect x="326" y="76" width="198" height="114" rx="8" fill={C.bg} stroke={C.line} />
+      <path d="M376 166 L425 98 L474 166 Z" fill="none" stroke={C.accent} strokeWidth="3" strokeLinejoin="round" strokeDasharray="7 6" />
+      <circle cx="474" cy="166" r="9" fill={C.accent} opacity="0.5" />
+      <circle cx="474" cy="166" r="4" fill={C.accent} />
+
+      <rect x="116" y="200" width="198" height="110" rx="8" fill={C.bg} stroke={C.line} />
+      {bars.map((h, i) => {
+        let fill = C.dim;
+        if (i === 4) {
+          fill = C.accent;
+        }
+        return <rect key={i} x={134 + i * 17} y={296 - h} width="11" height={h} rx="2" fill={fill} />;
+      })}
+
+      <rect x="326" y="200" width="198" height="110" rx="8" fill={C.bg} stroke={C.line} />
+      <path d="M352 290 L392 250 L440 262 L494 218" fill="none" stroke={C.accent} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+      {[[352, 290], [392, 250], [440, 262], [494, 218], [470, 286], [372, 222]].map(([x, y], i) => {
+        let fill = C.soft;
+        if (i > 3) {
+          fill = C.dim;
+        }
+        return <circle key={i} cx={x} cy={y} r="5" fill={fill} />;
+      })}
+
+      <text x="44" y="190" fontSize="40" fontFamily="monospace" fill={C.dim}>{'{'}</text>
+      <text x="574" y="190" fontSize="40" fontFamily="monospace" fill={C.dim}>{'}'}</text>
+    </Frame>
+  );
+}
+
 export default function ProjectArt({ projectKey }: { projectKey: string }) {
   if (projectKey === 'minihrwork') {
     return <MiniHRWorkArt />;
@@ -288,6 +338,8 @@ export default function ProjectArt({ projectKey }: { projectKey: string }) {
     return <QuizArt />;
   } else if (projectKey === 'utg') {
     return <UtgArt />;
+  } else if (projectKey === 'cppdemos') {
+    return <CppDemosArt />;
   }
   return <Frame id={projectKey}>{null}</Frame>;
 }

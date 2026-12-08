@@ -21,6 +21,11 @@ type Project = {
 // Each project gets an abstract illustration from ProjectArt (no real app data)
 const featuredProjects: Project[] = [
   {
+    key: 'cppdemos',
+    tech: ['C++', 'OpenGL', 'OpenCV', 'Qt', 'WebAssembly', 'Emscripten'],
+    link: 'https://demos.guita.dev',
+  },
+  {
     key: 'minihrwork',
     tech: ['React', 'TypeScript', 'Express', 'MikroORM', 'PostgreSQL', 'Firebase Auth'],
     link: 'https://hrwork.guita.dev',

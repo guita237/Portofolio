@@ -79,6 +79,9 @@ const translations = {
     'fixkosten.title': 'Fixkosten',
     'fixkosten.description': 'Manager for monthly fixed costs: payment tracking, e-mail reminders and CSV import from bank statements.',
 
+    'cppdemos.title': 'C++ demos in the browser',
+    'cppdemos.description': 'Four C++ projects compiled to WebAssembly and playable online: an animated OpenGL robot, multitouch gesture recognition, OpenCV image processing and a Qt navigation system with Dijkstra routing.',
+
     'thesis.title': 'AI test-case generator',
     'thesis.description': 'Bachelor thesis prototype that turns written software requirements into structured test cases using RAG, embeddings and GPT-4o.',
 
@@ -185,6 +188,9 @@ const translations = {
 
     'fixkosten.title': 'Fixkosten',
     'fixkosten.description': 'Verwaltung monatlicher Fixkosten: Zahlungsverfolgung, E-Mail-Erinnerungen und CSV-Import von Kontoauszügen.',
+
+    'cppdemos.title': 'C++-Demos im Browser',
+    'cppdemos.description': 'Vier C++-Projekte, nach WebAssembly kompiliert und online ausprobierbar: animierter OpenGL-Roboter, Multitouch-Gestenerkennung, Bildverarbeitung mit OpenCV und ein Qt-Navigationssystem mit Dijkstra-Routing.',
 
     'thesis.title': 'KI-Testfallgenerator',
     'thesis.description': 'Prototyp aus der Bachelorarbeit, der aus textuellen Softwareanforderungen strukturierte Testfälle erzeugt – mit RAG, Embeddings und GPT-4o.',
